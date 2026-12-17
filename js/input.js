@@ -9,7 +9,10 @@ function initInput(canvas){
     if(e.repeat)return;
     Input.keys[e.key.toLowerCase()]=true;
     if(e.key==='e'||e.key==='E'||e.key===' '){ Input.actEdge=true; e.preventDefault(); }
-    if(e.key==='q'||e.key==='Q'||e.key==='Tab'){ Input.cycleEdge=true; e.preventDefault(); }
+    // Tab is NOT a game key. It used to be a duplicate of Q here, with preventDefault, which meant
+    // the browser never got the key: a keyboard user could reach the four named buttons and then
+    // could not leave the one they were on. Q still cycles; Tab goes back to the browser.
+    if(e.key==='q'||e.key==='Q'){ Input.cycleEdge=true; e.preventDefault(); }
     if(e.key==='Escape'){ Input.menuClose=true; }
     if(e.key==='j'||e.key==='J'){ Input.journalEdge=true; }
     if(e.key>='1'&&e.key<='9'){ Input.numKey=+e.key; }
